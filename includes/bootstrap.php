@@ -87,6 +87,14 @@ function status_label(string $status, bool $setup = false): string
     ][$status] ?? $status;
 }
 
+// Package photos live in public/assets/img/packages/package-<id>.jpg
+// Returns the photo URL, or null so the page falls back to a color swatch
+function package_photo(array $package): ?string
+{
+    $file = 'assets/img/packages/package-' . (int) $package['id'] . '.jpg';
+    return is_file(__DIR__ . '/../public/' . $file) ? url($file) : null;
+}
+
 // Each item is drawn as a simple shape that hints at what it is
 function shape_class(?string $categorySlug): string
 {

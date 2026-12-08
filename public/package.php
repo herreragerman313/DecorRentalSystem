@@ -65,7 +65,11 @@ require __DIR__ . '/../includes/header.php';
 
 <div class="detail">
   <div class="detail-visual">
-    <div class="swatch swatch-large" style="--swatch: <?= e($package['color_hex']) ?>"><span class="swatch-name"><?= e($package['event_type']) ?></span></div>
+    <?php if ($photo = package_photo($package)): ?>
+      <img class="photo photo-large" src="<?= e($photo) ?>" alt="The <?= e($package['name']) ?> look set up on a table">
+    <?php else: ?>
+      <div class="swatch swatch-large" style="--swatch: <?= e($package['color_hex']) ?>"><span class="swatch-name"><?= e($package['event_type']) ?></span></div>
+    <?php endif; ?>
   </div>
 
   <div class="detail-info">
@@ -126,7 +130,7 @@ require __DIR__ . '/../includes/header.php';
 
           <?= service_fields((float) $package['setup_fee']) ?>
           <label>Notes for us (optional)
-            <textarea name="notes" rows="2" maxlength="500" placeholder="Names for marquee letters, colors, anything else"></textarea>
+            <textarea name="notes" rows="2" maxlength="500" placeholder="Colors, flowers, table count, anything else"></textarea>
           </label>
           <p class="total">Total before any discount <strong data-total><?= money($package['price']) ?></strong></p>
           <button type="submit" class="btn btn-big">Request this package</button>

@@ -17,7 +17,11 @@ require __DIR__ . '/../includes/header.php';
 <div class="package-list">
   <?php foreach ($packages as $p): ?>
     <article class="package-row">
-      <span class="swatch" style="--swatch: <?= e($p['color_hex']) ?>"></span>
+      <?php if ($photo = package_photo($p)): ?>
+        <img class="photo" src="<?= e($photo) ?>" alt="" loading="lazy">
+      <?php else: ?>
+        <span class="swatch" style="--swatch: <?= e($p['color_hex']) ?>"></span>
+      <?php endif; ?>
       <div>
         <p class="chip-kicker"><?= e($p['event_type']) ?><?php if ($p['season']): ?> <span class="season-tag"><?= e($p['season']) ?></span><?php endif; ?></p>
         <h2><a href="<?= e(url('package.php?id=' . $p['id'])) ?>"><?= e($p['name']) ?></a></h2>

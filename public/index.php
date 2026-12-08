@@ -16,7 +16,11 @@ require __DIR__ . '/../includes/header.php';
 function package_card(array $p): void
 { ?>
   <a class="chip-card" href="<?= e(url('package.php?id=' . $p['id'])) ?>">
-    <span class="swatch shape-arch" style="--swatch: <?= e($p['color_hex']) ?>"></span>
+    <?php if ($photo = package_photo($p)): ?>
+      <img class="photo" src="<?= e($photo) ?>" alt="" loading="lazy">
+    <?php else: ?>
+      <span class="swatch shape-arch" style="--swatch: <?= e($p['color_hex']) ?>"></span>
+    <?php endif; ?>
     <span class="chip-body">
       <span class="chip-kicker"><?= e($p['event_type']) ?></span>
       <span class="chip-title"><?= e($p['name']) ?></span>
@@ -28,8 +32,9 @@ function package_card(array $p): void
 
 <section class="hero">
   <div class="hero-copy">
-    <h1>Rent the look. Skip the waste.</h1>
-    <p class="hero-sub">Stylish, reusable decor for birthdays, showers, grads, quinces, and weddings. Style it your way, give it back after, and skip the pile of single use party stuff.</p>
+    <p class="eyebrow">Candlelit tables, zero waste</p>
+    <h1>Rent the look. <em>Skip the waste.</em></h1>
+    <p class="hero-sub">Linen, candlelight, fresh looking florals, and warm glass for birthdays, showers, quinces, and weddings. Style it your way, give it back after, and skip the pile of single use party stuff.</p>
     <form class="date-card" method="get" action="<?= e(url('items.php')) ?>">
       <label for="hero-date">When's the party?</label>
       <div class="date-row">
@@ -40,13 +45,10 @@ function package_card(array $p): void
     </form>
   </div>
   <div class="hero-art">
-    <div class="art" aria-hidden="true">
-      <span class="blob b-ring"></span>
-      <span class="blob b-arch"></span>
-      <span class="blob b-sun"></span>
-      <span class="blob b-pill"></span>
-      <span class="blob b-dot1"></span>
-      <span class="blob b-dot2"></span>
+    <div class="photo-stack">
+      <img class="p-main" src="<?= e(url('assets/img/packages/package-2.jpg')) ?>" alt="Garden table with wildflowers, taper candles, and woven chargers">
+      <img class="p-side" src="<?= e(url('assets/img/packages/package-3.jpg')) ?>" alt="Dusty rose runner with bud vases and candlelight">
+      <img class="p-round" src="<?= e(url('assets/img/packages/package-5.jpg')) ?>" alt="Harvest table with amber glass and dried flowers">
     </div>
     <?php if ($reused > 0): ?>
       <p class="sticker"><strong><?= number_format($reused) ?></strong> pieces reused, not trashed</p>
