@@ -6,6 +6,6 @@
     <p class="small">Student prototype for ENT 310 at CSUN by Zayli Tellez, Neria Arinda, Joshua Mineros, and German Herrera. Not a real store.</p>
   </div>
 </footer>
-<script src="<?= e(url('assets/app.js')) ?>"></script>
+<script src="<?= e(url('assets/app.js')) ?>?v=<?= (int) @filemtime(__DIR__ . '/../public/assets/app.js') ?>"></script>
 </body>
 </html>

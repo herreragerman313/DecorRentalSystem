@@ -19,13 +19,17 @@ function nav_link(string $path, string $label, bool $active): string
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="<?= e(url('assets/style.css')) ?>">
+  <?php // ?v= changes whenever the file changes, so browsers never keep an old copy ?>
+  <link rel="stylesheet" href="<?= e(url('assets/style.css')) ?>?v=<?= (int) @filemtime(__DIR__ . '/../public/assets/style.css') ?>">
 </head>
-<body>
+<body<?= (!$inAdmin && $here === 'index.php') ? ' class="home"' : '' ?>>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="<?= e(url('index.php')) ?>"><span class="brand-mark" aria-hidden="true"></span><span><?= e(SITE_NAME) ?></span></a>
+    <a class="brand" href="<?= e(url('index.php')) ?>">
+      <span class="brand-mark" aria-hidden="true">Zw</span>
+      <span class="brand-text"><span class="brand-top">Zero Waste</span><span class="brand-sub">Event Design Services</span></span>
+    </a>
     <nav class="main-nav" aria-label="Main">
       <?= nav_link('items.php', 'Browse decor', !$inAdmin && in_array($here, ['items.php', 'item.php'])) ?>
       <?= nav_link('packages.php', 'Packages', !$inAdmin && in_array($here, ['packages.php', 'package.php'])) ?>

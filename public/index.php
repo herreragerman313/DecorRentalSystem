@@ -1,8 +1,7 @@
 <?php
 require __DIR__ . '/../includes/bootstrap.php';
 
-$seasonal = db()->query('SELECT * FROM packages WHERE is_active = 1 AND season IS NOT NULL ORDER BY id')->fetchAll();
-$packages = db()->query('SELECT * FROM packages WHERE is_active = 1 AND season IS NULL ORDER BY id LIMIT 4')->fetchAll();
+$packages = db()->query('SELECT * FROM packages WHERE is_active = 1 ORDER BY season IS NULL, id LIMIT 4')->fetchAll();
 $categories = db()->query('SELECT c.*, COUNT(i.id) AS item_count
                            FROM categories c
                            LEFT JOIN items i ON i.category_id = c.id AND i.is_active = 1
@@ -15,7 +14,8 @@ require __DIR__ . '/../includes/header.php';
 
 function package_card(array $p): void
 { ?>
-  <a class="chip-card" href="<?= e(url('package.php?id=' . $p['id'])) ?>">
+  <a class="chip-card package-card" href="<?= e(url('package.php?id=' . $p['id'])) ?>">
+    <?php if ($p['season']): ?><span class="season-tag on-photo"><?= e($p['season']) ?></span><?php endif; ?>
     <?php if ($photo = package_photo($p)): ?>
       <img class="photo" src="<?= e($photo) ?>" alt="" loading="lazy">
     <?php else: ?>
@@ -31,28 +31,36 @@ function package_card(array $p): void
 ?>
 
 <section class="hero">
+  <div class="hero-media" aria-hidden="true">
+    <img src="<?= e(url('assets/img/packages/package-2.jpg')) ?>" alt="">
+    <img src="<?= e(url('assets/img/packages/package-5.jpg')) ?>" alt="">
+    <img src="<?= e(url('assets/img/packages/package-3.jpg')) ?>" alt="">
+  </div>
   <div class="hero-copy">
-    <p class="eyebrow">Candlelit tables, zero waste</p>
+    <p class="eyebrow">Reusable event decor in the San Fernando Valley</p>
     <h1>Rent the look. <em>Skip the waste.</em></h1>
-    <p class="hero-sub">Linen, candlelight, fresh looking florals, and warm glass for birthdays, showers, quinces, and weddings. Style it your way, give it back after, and skip the pile of single use party stuff.</p>
+    <p class="hero-sub">Linen, candlelight, florals, and warm glass for birthdays, showers, quinces, and weddings. Style it your way and give it back after.</p>
     <form class="date-card" method="get" action="<?= e(url('items.php')) ?>">
       <label for="hero-date">When's the party?</label>
       <div class="date-row">
         <input id="hero-date" type="date" name="date" min="<?= e($minDate) ?>" required>
         <button type="submit" class="btn btn-big">See what's free</button>
       </div>
-      <p class="small">Pick up the day before, return the day after. Want us to decorate? Setup is an optional add-on.</p>
+      <p class="small">Pick up the day before, return the day after. Setup is an optional add-on.</p>
     </form>
-  </div>
-  <div class="hero-art">
-    <div class="photo-stack">
-      <img class="p-main" src="<?= e(url('assets/img/packages/package-2.jpg')) ?>" alt="Garden table with wildflowers, taper candles, and woven chargers">
-      <img class="p-side" src="<?= e(url('assets/img/packages/package-3.jpg')) ?>" alt="Dusty rose runner with bud vases and candlelight">
-      <img class="p-round" src="<?= e(url('assets/img/packages/package-5.jpg')) ?>" alt="Harvest table with amber glass and dried flowers">
-    </div>
     <?php if ($reused > 0): ?>
-      <p class="sticker"><strong><?= number_format($reused) ?></strong> pieces reused, not trashed</p>
+      <p class="hero-count"><strong><?= number_format($reused) ?></strong> pieces reused instead of thrown away</p>
     <?php endif; ?>
+  </div>
+</section>
+
+<section aria-labelledby="pk">
+  <div class="section-head">
+    <h2 id="pk">Our packages</h2>
+    <a href="<?= e(url('packages.php')) ?>">See all packages</a>
+  </div>
+  <div class="grid package-grid">
+    <?php foreach ($packages as $p) { package_card($p); } ?>
   </div>
 </section>
 
@@ -63,27 +71,6 @@ function package_card(array $p): void
     <li><strong>Pick up and style it</strong> Grab everything the day before and make it yours. Or add setup and we'll decorate for you.</li>
     <li><strong>Give it back</strong> Return it the day after. Nothing to store, nothing in the trash, and it heads to the next party.</li>
   </ol>
-</section>
-
-<?php if ($seasonal): ?>
-<section aria-labelledby="season">
-  <div class="section-head">
-    <h2 id="season">New this season</h2>
-  </div>
-  <div class="grid">
-    <?php foreach ($seasonal as $p) { package_card($p); } ?>
-  </div>
-</section>
-<?php endif; ?>
-
-<section aria-labelledby="pk">
-  <div class="section-head">
-    <h2 id="pk">Themed packages</h2>
-    <a href="<?= e(url('packages.php')) ?>">See all packages</a>
-  </div>
-  <div class="grid">
-    <?php foreach ($packages as $p) { package_card($p); } ?>
-  </div>
 </section>
 
 <section aria-labelledby="cat">
